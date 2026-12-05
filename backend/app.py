@@ -3,8 +3,6 @@
 from flask import Flask, request, jsonify
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
-import pathlib
-import platform
 
 # Import RAG utility functions
 from rag_utils import retrieve, rag
@@ -39,9 +37,6 @@ embeddings = HuggingFaceEmbeddings(
 # ---------------------------------------------------------
 # Load the saved FAISS vector store
 # ---------------------------------------------------------
-
-if platform.system() != "Windows":
-    pathlib.WindowsPath = pathlib.PosixPath
 
 vectorstore = FAISS.load_local(
     VECTORSTORE_PATH,
